@@ -1,0 +1,119 @@
+{
+  "project_id": "2026-12-14-shandong-winter-day",
+  "title": "2008年冬天，大肥鱼的农村小学一天",
+  "aspect_ratio": "16:9",
+  "target_resolution": "720p",
+  "target_final_duration_sec": 62,
+  "style_lock": "2008 Northern Shandong rural winter handheld Sony MiniDV documentary realism; zero 2D black outlines; compact ~35cm miniature Bigfish/Doubao/Claude physically lit in clean tidy 2008 rural spaces; zero glossy plastic CG; zero subtitles; zero watermarks.",
+  "hard_constraints": {
+    "no_subtitles_or_watermarks": true,
+    "no_continuous_talking_mouths": true,
+    "mouth_behavior": "Characters must NOT move mouths continuously as if speaking long sentences; only slurping, chewing, blowing steam, yawning, blinking, or brief single-syllable baby-whale breath cues ('唔~', '呼呼~', '鲸鲸~').",
+    "only_spoken_human_line": {
+      "segment": "seg2_sunset_to_tv (or partB)",
+      "speaker": "Grandma offscreen from distant village lane at 16:40 dusk",
+      "line": "大——肥——鱼——！回家吃饭啦——！"
+    },
+    "keep_crt_tv_unobstructed_in_frame_08": true
+  },
+  "recommended_plan": "3-segments-happywan",
+  "plans": {
+    "3-segments-happywan": {
+      "notes": "Best stability & pixel-locked 21:30 lights-out (recommended for per-second billing such as Token01 / Lingdu). Total 62s.",
+      "total_duration_sec": 62,
+      "segments": [
+        {
+          "id": "seg1_morning_to_afternoon",
+          "mode": "reference",
+          "duration_sec": 30,
+          "aspect_ratio": "16:9",
+          "resolution": "720p",
+          "generate_audio": true,
+          "images": [
+            "frames/01_morning_noodles.jpg",
+            "frames/02_village_lane_leaf.jpg",
+            "frames/03_classroom_nap_leaf.jpg",
+            "frames/04_mantou_latiao_stove.jpg",
+            "frames/05_afternoon_marble.jpg"
+          ],
+          "prompt_section": "三段稳态版 · Segment 1"
+        },
+        {
+          "id": "seg2_sunset_to_tv",
+          "mode": "reference",
+          "duration_sec": 24,
+          "aspect_ratio": "16:9",
+          "resolution": "720p",
+          "generate_audio": true,
+          "images": [
+            "frames/06_sunset_marbles.jpg",
+            "frames/07_dusk_courtyard_door.jpg",
+            "frames/08_tangwu_crt_tv.jpg"
+          ],
+          "prompt_section": "三段稳态版 · Segment 2"
+        },
+        {
+          "id": "seg3_poetic_lights_out",
+          "mode": "first-last",
+          "duration_sec": 8,
+          "aspect_ratio": "16:9",
+          "resolution": "720p",
+          "generate_audio": true,
+          "first_frame": "frames/09_bedroom_light_on.jpg",
+          "last_frame": "frames/10_bedroom_lights_out.jpg",
+          "images": [
+            "frames/09_bedroom_light_on.jpg",
+            "frames/10_bedroom_lights_out.jpg"
+          ],
+          "prompt_section": "三段稳态版 · Segment 3"
+        }
+      ]
+    },
+    "2-segments-happywan": {
+      "notes": "Cost-optimal for per-run budget billing (e.g. Szsnine happywan-budget 720p, cheaper from 29s+). Total 64s.",
+      "total_duration_sec": 64,
+      "segments": [
+        {
+          "id": "partA_01_to_05",
+          "mode": "reference",
+          "duration_sec": 32,
+          "aspect_ratio": "16:9",
+          "resolution": "720p",
+          "generate_audio": true,
+          "images": [
+            "frames/01_morning_noodles.jpg",
+            "frames/02_village_lane_leaf.jpg",
+            "frames/03_classroom_nap_leaf.jpg",
+            "frames/04_mantou_latiao_stove.jpg",
+            "frames/05_afternoon_marble.jpg"
+          ],
+          "prompt_section": "两段按次版 · Part A"
+        },
+        {
+          "id": "partB_06_to_10",
+          "mode": "reference",
+          "duration_sec": 32,
+          "aspect_ratio": "16:9",
+          "resolution": "720p",
+          "generate_audio": true,
+          "images": [
+            "frames/06_sunset_marbles.jpg",
+            "frames/07_dusk_courtyard_door.jpg",
+            "frames/08_tangwu_crt_tv.jpg",
+            "frames/09_bedroom_light_on.jpg",
+            "frames/10_bedroom_lights_out.jpg"
+          ],
+          "prompt_section": "两段按次版 · Part B"
+        }
+      ]
+    }
+  },
+  "post_production_only_assets": {
+    "upload_to_video_model": false,
+    "purpose": "Used strictly in post-production for 4-corner tracked CRT screen replacement in frame 08 (4s Dafengche -> click -> 5s Pleasant Goat).",
+    "files": [
+      "tv-plates/plate_A_dafengche_2008_4x3.mp4",
+      "tv-plates/plate_B_xiyangyang_op_4x3.mp4"
+    ]
+  }
+}
