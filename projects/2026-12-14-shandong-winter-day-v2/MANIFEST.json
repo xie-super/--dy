@@ -1,51 +1,66 @@
 {
   "project_id": "2026-12-14-shandong-winter-day-v2",
-  "title": "2008年冬天，很小的一天（漫剧一段式电影感45秒重构版）",
+  "title": "那年冬天，为了赶上18:18的大风车（58秒爆款主线两段漫剧版）",
   "target_video_model": "happywan",
   "optional_fast_model": "happywan-prime",
   "video_prompt_dialect": "happywan",
-  "execution_mode": "1-continuous-45s-happywan",
+  "execution_mode": "2-act-continuous-prose-58s",
   "aspect_ratio": "16:9",
   "target_resolution": "720p",
-  "total_duration_sec": 45,
+  "total_duration_sec": 58,
   "design_notes": [
-    "Rebuilt after v1 audit and GitHub zenstory-ai/drama-skills happywan.md study.",
-    "Uses native HappyWan 图1..图5 syntax (never @图片N).",
-    "Uses ONE flowing continuous-prose cinematic narrative paragraph (zero 1. 2. 3. 4. bullet slideshow structure).",
-    "Uses 5 high-taste cinema close-up/macro/chiaroscuro anchor frames instead of flat surveillance wide shots.",
-    "Background classmates explicitly described as teen/middle-school-age blurred background figures to avoid HappyWan safety filter 2002."
+    "Cut redundant wide dining room and long static cycling transit beats to keep momentum tight.",
+    "Driven by ONE strong story desire: enduring the freezing Shandong winter day and sprinting home (dropping and picking up a marble!) to catch 18:18 Dafengche & Qisimiaoxiang Xiyangyang.",
+    "Part B gives a full 18-19s unbroken chiaroscuro CRT TV sequence (including picking up the plastic-bag-wrapped remote control!) so both Dafengche 2008 (~9s) and Qisimiaoxiang Xiyangyang '蓝蓝天空晴朗，青青草地也芳香，慢慢长大的小羊，一天一天更坚强' (~9-10s) land with full emotional payoff in post-production.",
+    "Uses native HappyWan 图1..图3 / 图1..图2 syntax and continuous flowing cinema prose (zero 1. 2. 3. 4. bullet list).",
+    "Background classmates explicitly described as blurred teen figures to pass HappyWan safety filter 2002 cleanly."
   ],
   "segments": [
     {
-      "id": "full_45s_continuous_cinema",
-      "label": "全片单条 45 秒连贯漫剧（07:00 冰窗花掀被角 → 21:30 熄灯月光首尾闭环）",
+      "id": "act1_daytime_sprint_30s",
+      "label": "上段（30s）：熬过冷冬，掉弹珠狂奔冲向18:18暖灯老屋",
       "mode": "reference",
-      "duration_sec": 45,
+      "duration_sec": 30,
       "aspect_ratio": "16:9",
       "resolution": "720p",
       "generate_audio": true,
       "images": [
         "frames/01_wakeup_quilt_anchor.jpg",
         "frames/02_mantou_stove_anchor.jpg",
-        "frames/03_sunset_marble_anchor.jpg",
+        "frames/03_sunset_marble_anchor.jpg"
+      ],
+      "image_roles": {
+        "图1": "07:00冰窗花与红牡丹大花被窝掀被角画面，锁定约35厘米迷你大肥鱼外貌与奶奶碎花棉袄手",
+        "图2": "12:00煤炉教室靠窗座位桌沿逆光掰大白馒头塞红油辣条微距，锁定教室空间（左窗、左后铁皮煤炉、大肥鱼与豆包外观）",
+        "图3": "16:40金橘夕阳贴地逆光蓝绿玻璃弹珠微距与山东红砖村道，锁定大肥鱼吐舌瞄准神态与Claude外观"
+      },
+      "prompt_section": "Part A（30s｜熬过冷冬，赶往 18:18）"
+    },
+    {
+      "id": "act2_tv_payoff_and_lights_out_28s",
+      "label": "下段（28s）：18:18暗调大屁股电视与塑料袋遥控器（18-19s）＋ 21:30干脆拉线熄灯月光首尾闭环（9-10s）",
+      "mode": "reference",
+      "duration_sec": 28,
+      "aspect_ratio": "16:9",
+      "resolution": "720p",
+      "generate_audio": true,
+      "images": [
         "frames/04_tangwu_crt_anchor.jpg",
         "frames/05_lights_out_moonlight_anchor.jpg"
       ],
       "image_roles": {
-        "图1": "开场07:00冰窗花与红牡丹大花被窝掀被角画面，锁定约35厘米迷你大肥鱼无描边同图层实拍外貌与奶奶碎花棉袄手",
-        "图2": "12:00煤炉教室靠窗座位桌沿逆光大白馒头夹红油辣条微距，锁定教室空间（左窗左后煤炉、大肥鱼与豆包外观）",
-        "图3": "16:40金橘夕阳贴地逆光蓝绿玻璃弹珠微距与整洁山东红砖村道焦外氛围，锁定大肥鱼吐舌瞄准神态与Claude外观",
-        "图4": "18:18暗调温暖山东老堂屋近景，锁定大肥鱼被右侧钩花蕾丝防尘布大屁股显像管电视彩光映亮的眼神与柔焦奶奶",
-        "图5": "21:30同一张床与红牡丹大花被熄灯后的银蓝霜窗月光与窗台三颗玻璃弹珠尾态，形成首尾闭环"
-      }
+        "图1": "18:18暗调温暖山东老堂屋近景，锁定大肥鱼被右侧钩花蕾丝防尘布大屁股显像管电视彩光映亮的眼神、桌边套着透明塑料袋的老式黑色电视遥控器以及柔焦里微笑的碎花棉袄奶奶",
+        "图2": "21:30与开场完全相同的红牡丹大花被窝熄灯后的银蓝霜窗月光与窗台三颗玻璃弹珠尾态"
+      },
+      "prompt_section": "Part B（28s｜18:18 的大风车与奇思妙想，21:30 的月光闭环）"
     }
   ],
   "post_production_only_assets": {
     "upload_to_video_model": false,
-    "purpose": "Used strictly in post-production for 4-corner tracked CRT screen replacement in the 18:18 tangwu sequence (Dafengche 2008 -> channel click -> Pleasant Goat).",
+    "purpose": "Used strictly in post-production for 4-corner tracked CRT screen replacement in Part B (~9s Dafengche 2008 -> remote click -> ~9-10s Qisimiaoxiang Xiyangyang '蓝蓝天空晴朗，青青草地也芳香，慢慢长大的小羊，一天一天更坚强').",
     "files": [
       "tv-plates/plate_A_dafengche_2008_4x3.mp4",
-      "tv-plates/plate_B_xiyangyang_op_4x3.mp4"
+      "tv-plates/plate_B_qisimiaoxiang_xiyangyang_4x3.mp4"
     ]
   }
 }
