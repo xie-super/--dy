@@ -1,0 +1,57 @@
+{
+  "project_id": "2026-12-15-village-ai-office-ep01",
+  "title": "村口 AI 办事处 · 第 1 集（大肥鱼与豆包的东北守村喜剧 · 54秒两段连贯版）",
+  "target_video_model": "seedance-2.5",
+  "recommended_endpoint": "qwenwork/seedance-2.5/reference-to-video",
+  "video_prompt_dialect": "seedance-2.5-native-cn",
+  "execution_mode": "2-act-continuous-prose-54s",
+  "aspect_ratio": "16:9",
+  "target_resolution": "1080p",
+  "fps": 24,
+  "total_duration_sec": 54,
+  "design_notes": [
+    "Benchmarking Douyin viral Northeast AI comedy structure (high share rate: 0s instant deadpan hook -> 3 rapid AI-meets-village comedy beats -> heartwarming full-village stew-dinner payoff).",
+    "Raw unedited Northeast rural handheld smartphone documentary realism (flat dull overcast light, muddy trodden snow, blue-framed red brick houses, candid real villagers — ZERO Pixar/HDR gloss or fake holiday lanterns).",
+    "100% faithful official character outfits from 大肥鱼与豆包定妆.jpg (Bigfish classic navy whale-apron maid dress; Doubao sleek chin-length side-parted chestnut bob with NO ahoge, dark charcoal-brown pearl-waist dress + chunky brick-red knitted tassel scarf).",
+    "Full native Northeast dialect spoken comedy dialogue & ambient foley, ZERO background music so post-production can cleanly add upbeat Northeast folk/suona comedy beats & warm ending swell.",
+    "Do NOT upload references/ to video model; upload strictly the 2 ordered frames/ images per segment."
+  ],
+  "segments": [
+    {
+      "id": "partA_village_ai_office_28s",
+      "label": "上段（28s）：村口大雪天气预报 ＋ 「村口AI办事处」公鸡下蛋/算账区间/服务器繁忙三连爆笑",
+      "mode": "reference",
+      "duration_sec": 28,
+      "aspect_ratio": "16:9",
+      "resolution": "1080p",
+      "generate_audio": true,
+      "images": [
+        "frames/01_snow_square_weather.jpg",
+        "frames/02_village_ai_office.jpg"
+      ],
+      "image_roles": {
+        "图1": "村口泥雪广场，大肥鱼站矮木凳伸手接雪预报、豆包捧瓜子站身旁、七八位东北老乡自然围观",
+        "图2": "红砖墙歪木牌「村口AI办事处」长木桌，大肥鱼掰手指苦算、豆包斜眼嗑瓜子、深蓝棉袄针织帽东北大娘拎鸡蛋筐发问，后排雷锋帽大爷与深色外套大叔排队"
+      },
+      "prompt_section": "Part A（28s｜村口大雪天气预报 ＋ 「村口AI办事处」三连爆笑翻车）"
+    },
+    {
+      "id": "partB_dusk_walk_and_goose_stew_26s",
+      "label": "下段（26s）：蓝灰雪暮村道小委屈 → 敞开暖光院门全村端铁锅炖大鹅喊吃肉、呆毛弹起狂奔",
+      "mode": "reference",
+      "duration_sec": 26,
+      "aspect_ratio": "16:9",
+      "resolution": "1080p",
+      "generate_audio": true,
+      "images": [
+        "frames/03_dusk_snow_walk.jpg",
+        "frames/04_courtyard_stew_welcome.jpg"
+      ],
+      "image_roles": {
+        "图1": "灰蓝傍晚同条泥雪村道，大肥鱼呆毛蔫垂委屈抱半块烤地瓜拖尾巴走，豆包暖心递瓜子安慰",
+        "图2": "同一雪道尽头敞开旧木院门，普通农家白炽灯亮起、三位同款东北老乡端冒热气的铁锅炖大鹅搪瓷盆招手喊吃肉，大肥鱼呆毛笔直弹起与豆包欢快奔入"
+      },
+      "prompt_section": "Part B（26s｜蓝灰雪暮小委屈 → 暖光院门全村喊吃铁锅炖大鹅）"
+    }
+  ]
+}
