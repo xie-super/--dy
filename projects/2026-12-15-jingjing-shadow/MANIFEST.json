@@ -1,0 +1,83 @@
+{
+  "project_id": "2026-12-15-jingjing-shadow",
+  "title": "鲸鲸发现了我的开关",
+  "status": "prompts_and_reference_images_only",
+  "aspect_ratio": "16:9",
+  "total_duration_sec": 38,
+  "video_prompt_dialect": "happywan",
+  "model": "alibaba/happywan",
+  "endpoint": "alibaba/happywan/generation",
+  "execution_mode": "1-segment-reference",
+  "segments": [
+    {
+      "id": "part_a",
+      "label": "扑影子",
+      "mode": "reference",
+      "duration_sec": 38,
+      "aspect_ratio": "16:9",
+      "resolution": "720P",
+      "generate_audio": true,
+      "images": [
+        "frames/01A-夕阳碰到呆毛.png",
+        "frames/01B-小手按住影子.png",
+        "frames/02-一屁股坐住.png",
+        "frames/03A-翻过来看看.png",
+        "frames/03C-跑向下一块阳光.png",
+        "frames/04-扑到影子啦-夕阳版V2.png"
+      ],
+      "image_roles": {
+        "图1": "开场构图，发梢让开落日，2 秒切。",
+        "图2": "单手按住头影的接触点，松手后影子才前移。",
+        "图3": "角色全身与坐稳的姿势，先拍手，后坐下。",
+        "图4": "树荫中没有清晰人影，低头翻看空掌心。",
+        "图5": "沿河远景，背向镜头跑向下一片亮地，入光后回身。",
+        "图6": "夕阳版 V2，仅作尾帧。先空手等，36 秒起双掌扑住再抬眼。"
+      },
+      "prompt_section": "全片 · 扑影子（38 秒）",
+      "prompt_file": "视频提示词/鲸鲸发现了我的开关-38秒.txt",
+      "shots": [
+        {
+          "start_sec": 0,
+          "end_sec": 2,
+          "label": "落日擦过呆毛",
+          "reference_index": 1
+        },
+        {
+          "start_sec": 2,
+          "end_sec": 7,
+          "label": "一按，脚步停了",
+          "reference_index": 2
+        },
+        {
+          "start_sec": 7,
+          "end_sec": 17,
+          "label": "干脆坐住",
+          "reference_index": 3
+        },
+        {
+          "start_sec": 17,
+          "end_sec": 25,
+          "label": "跑哪儿去了",
+          "reference_index": 4
+        },
+        {
+          "start_sec": 25,
+          "end_sec": 32,
+          "label": "前面还有一块",
+          "reference_index": 5
+        },
+        {
+          "start_sec": 32,
+          "end_sec": 38,
+          "label": "啪，又抓到了",
+          "reference_index": 6
+        }
+      ]
+    }
+  ],
+  "subtitle_draft": "对白与拟声-预排.srt",
+  "image_prompts": [
+    "六帧分镜与生图词.md"
+  ],
+  "storyboard": "六帧分镜.html"
+}
