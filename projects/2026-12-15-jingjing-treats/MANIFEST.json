@@ -1,0 +1,73 @@
+{
+  "project_id": "2026-12-15-jingjing-treats",
+  "title": "今天大肥鱼请客",
+  "status": "prompts_and_reference_images_only",
+  "aspect_ratio": "16:9",
+  "total_duration_sec": 45,
+  "video_prompt_dialect": "seedance",
+  "execution_mode": "3-segment-reference",
+  "segments": [
+    {
+      "id": "part_a",
+      "label": "两块钱请客",
+      "mode": "reference",
+      "duration_sec": 15,
+      "aspect_ratio": "16:9",
+      "generate_audio": true,
+      "images": [
+        "frames/01-一块钱的太阳.png",
+        "frames/02-我有两块呢.png",
+        "frames/03-就要这根.png"
+      ],
+      "image_roles": {
+        "@图片1": "仰拍天空的首帧",
+        "@图片2": "藏好第二枚硬币，最后才亮出两枚",
+        "@图片3": "冰柜内向上拍，脸和双手贴玻璃"
+      },
+      "prompt_section": "Part A · 两块钱请客（15 秒）",
+      "prompt_file": "视频生成提示词/三段视频提示词/01-两块钱请客-15秒.txt"
+    },
+    {
+      "id": "part_b",
+      "label": "一人一半",
+      "mode": "reference",
+      "duration_sec": 15,
+      "aspect_ratio": "16:9",
+      "generate_audio": true,
+      "images": [
+        "frames/04-现在一样多了.png",
+        "frames/02-我有两块呢.png"
+      ],
+      "image_roles": {
+        "@图片1": "木桌构图、冰棍与咬完后的落幅，开始时冰棍完整",
+        "@图片2": "未进食的脸型，不带入硬币和帆布包"
+      },
+      "prompt_section": "Part B · 一人一半（15 秒）",
+      "prompt_file": "视频生成提示词/三段视频提示词/02-一人一半-15秒.txt"
+    },
+    {
+      "id": "part_c",
+      "label": "还多一点儿",
+      "mode": "reference",
+      "duration_sec": 15,
+      "aspect_ratio": "16:9",
+      "generate_audio": true,
+      "images": [
+        "frames/04-现在一样多了.png",
+        "frames/05-谢谢老板.png"
+      ],
+      "image_roles": {
+        "@图片1": "开场姿态，左棒有咬痕，右棒完整",
+        "@图片2": "收尾全景，两根冰棍在中段轻碰一次"
+      },
+      "prompt_section": "Part C · 还多一点儿（15 秒）",
+      "prompt_file": "视频生成提示词/三段视频提示词/03-还多一点儿-15秒.txt"
+    }
+  ],
+  "alternative_shot_list": "视频生成提示词/七个单镜头提示词.md",
+  "subtitle_draft": "视频生成提示词/对白与拟声字幕-预排.srt",
+  "image_prompts": [
+    "生图提示词.md",
+    "生图提示词-中文版.md"
+  ]
+}

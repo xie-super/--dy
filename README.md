@@ -2,6 +2,10 @@
 
 抖音短视频剧本、电影感锚点图、漫剧大段连贯提示词与后期嵌屏素材统一交付仓库（供视频生成 Agent 直接读取执行）。
 
+## 鲸鲸的生活日记
+
+- [《今天大肥鱼请客》](projects/2026-12-15-jingjing-treats/) · 45 秒横屏短片素材，视频尚未生成。[三段视频提示词](projects/2026-12-15-jingjing-treats/PROMPT.md) · [五张参考图](projects/2026-12-15-jingjing-treats/frames/) · [机读清单](projects/2026-12-15-jingjing-treats/MANIFEST.json)
+
 ## 最新待生成项目
 
 - **2026-12-14 v2（爆款主线重构版）｜《那年冬天，为了赶上 18:18 的大风车》**：`projects/2026-12-14-shandong-winter-day-v2/`
