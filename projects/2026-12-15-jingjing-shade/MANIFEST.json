@@ -1,0 +1,77 @@
+{
+  "project_id": "2026-12-15-jingjing-shade",
+  "title": "两边都晒着呢",
+  "status": "prompts_and_reference_images_only",
+  "aspect_ratio": "16:9",
+  "total_duration_sec": 34,
+  "video_prompt_dialect": "seedance",
+  "execution_mode": "3-segment-reference",
+  "segments": [
+    {
+      "id": "part_a",
+      "label": "乘凉呢",
+      "mode": "reference",
+      "duration_sec": 10,
+      "aspect_ratio": "16:9",
+      "generate_audio": true,
+      "images": [
+        "frames/01-腮帮收一收.png",
+        "frames/02-一松手.png"
+      ],
+      "image_roles": {
+        "@图片1": "开场正面，拳头顶住两颊，窄影压在脸中间。",
+        "@图片2": "本段约第9秒松手回弹，双手离开脸，鞋仍并拢。"
+      },
+      "prompt_section": "Part A · 乘凉呢（10 秒）",
+      "prompt_file": "视频提示词/01-乘凉呢.txt"
+    },
+    {
+      "id": "part_b",
+      "label": "尾巴也进来",
+      "mode": "reference",
+      "duration_sec": 12,
+      "aspect_ratio": "16:9",
+      "generate_audio": true,
+      "images": [
+        "frames/03-这里宽敞.png",
+        "frames/04-尾巴也进来.png"
+      ],
+      "image_roles": {
+        "@图片1": "本段约第1.5秒，左侧窄影下的鲸鲸看向右边空着的手影。",
+        "@图片2": "本段约第9秒，尾尖先弹一下，她才低头把尾巴捞回。"
+      },
+      "prompt_section": "Part B · 尾巴也进来（12 秒）",
+      "prompt_file": "视频提示词/02-尾巴也进来.txt"
+    },
+    {
+      "id": "part_c",
+      "label": "留扇窗",
+      "mode": "reference",
+      "duration_sec": 12,
+      "aspect_ratio": "16:9",
+      "generate_audio": true,
+      "images": [
+        "frames/05-漏光啦.png",
+        "frames/06-留扇窗.png"
+      ],
+      "image_roles": {
+        "@图片1": "本段约第2秒，指缝透光，她眯眼轻拍指尖。",
+        "@图片2": "手指合拢挡住视线后再打开，约第7秒露出一只眼。"
+      },
+      "prompt_section": "Part C · 留扇窗（12 秒）",
+      "prompt_file": "视频提示词/03-留扇窗.txt"
+    }
+  ],
+  "subtitle_draft": "对白与拟声-预排.srt",
+  "image_prompts": [
+    "六张关键帧与中文生图词.md",
+    "生图原文/01-腮帮收一收.txt",
+    "生图原文/02-一松手.txt",
+    "生图原文/03a-这里宽敞-初稿.txt",
+    "生图原文/03b-这里宽敞-校正眼睛.txt",
+    "生图原文/04a-尾巴也进来-初稿.txt",
+    "生图原文/04b-尾巴也进来-校正光位与蓝结.txt",
+    "生图原文/05-漏光啦.txt",
+    "生图原文/06-留扇窗.txt"
+  ]
+}

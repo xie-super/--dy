@@ -4,6 +4,7 @@
 
 ## 鲸鲸的生活日记
 
+- [《两边都晒着呢》](projects/2026-12-15-jingjing-shade/) · 34 秒横屏制作稿，三段分别为 10、12、12 秒。[视频提示词](projects/2026-12-15-jingjing-shade/PROMPT.md) · [六张关键帧](projects/2026-12-15-jingjing-shade/frames/) · [机读清单](projects/2026-12-15-jingjing-shade/MANIFEST.json)
 - [《今天大肥鱼请客》](projects/2026-12-15-jingjing-treats/) · 45 秒横屏短片素材，视频尚未生成。[三段视频提示词](projects/2026-12-15-jingjing-treats/PROMPT.md) · [五张参考图](projects/2026-12-15-jingjing-treats/frames/) · [机读清单](projects/2026-12-15-jingjing-treats/MANIFEST.json)
 
 ## 最新待生成项目
