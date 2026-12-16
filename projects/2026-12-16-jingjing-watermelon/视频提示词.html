@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e8">
+<title>等吃完饭再切 · 视频提示词</title>
+<style>
+:root{
+  --paper:#f4f1e8;--ink:#282e2b;--muted:#62665f;--red:#9c3e25;--line:#d8d3c7;
+  --sheet:#fffef8;--serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.65 "PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(1230px,92%);margin:auto;padding:clamp(22px,4vh,50px) 0 max(42px,env(safe-area-inset-bottom))}
+h1,h2,h3,p,pre,ol{margin:0}
+h1,h2,h3{font:600 20px/1.35 var(--serif);letter-spacing:.045em}
+h1{font-size:clamp(27px,3vw,38px);letter-spacing:.08em}
+h2{font-size:clamp(22px,2.1vw,29px)}
+h3{font-size:18px}
+a,button{color:inherit;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{text-underline-offset:.28em;text-decoration-thickness:1px;text-decoration-color:#bfb8ac}
+button{cursor:pointer;background:none;border:none;padding:0}
+button:disabled{cursor:wait}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+header,nav,.title,.actions,.toolbar,.reftext,.meta{display:flex;align-items:center;gap:14px}
+header,.toolbar,.reftext{justify-content:space-between}
+header{flex-wrap:wrap;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:18px}
+.series{font-size:12px;letter-spacing:.17em;color:var(--red);margin-bottom:5px}
+nav{color:var(--muted);font-size:14px;gap:21px;padding-bottom:5px}
+.meta{justify-content:space-between;flex-wrap:wrap;gap:5px 15px;margin:18px 0 19px;color:var(--muted);font-size:14px}
+.meta strong{color:var(--ink);font-weight:600}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.tabs button{display:flex;gap:12px;align-items:center;min-height:56px;padding:10px clamp(10px,1.4vw,21px);text-align:left}
+.tabs button+button{border-left:1px solid var(--line)}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--sheet)}
+.tabs b{font:600 16px/1.3 var(--mono);white-space:nowrap}
+.tabs span{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tabs span:empty{display:none}
+.summary{margin:28px 0 22px}
+.title{flex-wrap:wrap;gap:6px 18px}
+#time{font:14px/1.5 var(--mono);color:var(--red)}
+#note{margin-top:7px;color:var(--muted);font-size:14px}
+#note:empty{display:none}
+.layout{display:grid;grid-template-columns:minmax(285px,32%) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+aside{padding-top:5px}
+aside p{margin:5px 0 14px;color:var(--muted);font-size:13px}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;list-style:none;gap:15px 13px}
+.refs a{display:block;text-decoration:none}
+.refs img{display:block;aspect-ratio:16/9;object-fit:contain;width:100%;background:var(--sheet);padding:4px;box-shadow:0 1px 4px #31220e1c}
+.reftext{margin-top:5px;font-size:13px;gap:4px;flex-wrap:wrap}
+.reftext code{font:12px var(--mono);color:var(--muted)}
+.paper{min-width:0;background:var(--sheet);box-shadow:0 1px 4px #31220e12,0 0 0 1px #31220e0b}
+.sticky{position:sticky;top:0;z-index:2;background:var(--sheet);border-bottom:1px solid var(--line);padding:12px clamp(14px,2vw,26px)}
+.toolbar{gap:9px;flex-wrap:wrap}
+.actions{gap:17px;font-size:13px;color:var(--muted)}
+#copy{min-height:40px;padding:7px 16px;background:var(--red);border-radius:3px;color:#fff;font-weight:500;font-size:14px}
+#result{color:var(--red);font-size:13px;margin-top:6px}
+#result:empty{display:none}
+pre{padding:clamp(16px,2vw,27px);white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.9 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.015em;user-select:text;-webkit-user-select:text;scroll-margin-top:100px}
+pre:focus{outline:none}
+::selection{background:#edd4ba;color:var(--ink)}
+@media(hover:hover){
+  a:hover{color:var(--red);text-decoration-color:var(--red)}
+  .tabs button[aria-selected="false"]:hover{background:#e9e4d9}
+  .refs a:hover img{box-shadow:0 0 0 1px var(--red)}
+  #copy:hover{background:#7e2f1b}
+}
+@media(min-width:931px) and (min-height:720px){
+  aside{position:sticky;top:20px;max-height:calc(100vh - 40px);overflow:auto;padding-inline:4px}
+}
+@media(max-width:930px){
+  .layout{grid-template-columns:1fr;gap:23px}
+  .refs{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .tabs button{justify-content:center;gap:8px}
+  .summary{margin:22px 0 13px}
+}
+@media(max-width:680px){
+  header{gap:10px;padding-bottom:12px}
+  nav{font-size:13px}
+  .meta{font-size:13px;margin:15px 0}
+  .tabs span{display:none}
+  .tabs button{min-height:46px}
+  .refs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+  .reftext{font-size:12px}
+  .reftext code{font-size:11px}
+  .actions{gap:13px}
+  #copy{padding:7px 11px}
+  .toolbar h3{font-size:16px}
+  pre{line-height:1.78}
+}
+@media(max-width:375px){
+  .refs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .actions{gap:9px}
+  .sticky{padding-inline:11px}
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="series">鲸鲸的夏天　/　视频提示词</p><h1>等吃完饭再切</h1></div>
+    <nav><a href="看分镜.html">看分镜</a><a href="视频提示词/对白与拟声-预排.srt">对白与拟声预排 SRT</a></nav>
+  </header>
+  <div class="meta">
+    <p><strong>建议先用分段稿。</strong> 分段按 A、B、C 依次生成，每段的图片编号从 1 开始，时间从 0 秒起算。整片稿适合一次生成 45 秒。</p>
+    <p>16:9 横屏　·　开启原声　·　BGM 和字幕后期添加</p>
+  </div>
+  <div id="tabs" class="tabs" role="tablist" aria-label="视频提示词版本"></div>
+  <article id="job" role="tabpanel">
+    <div class="summary">
+      <div class="title"><h2 id="title"></h2><span id="time"></span></div>
+      <p id="note"></p>
+    </div>
+    <div class="layout">
+      <aside>
+        <h3>按顺序上传参考图</h3>
+        <p>使用多图参考，点缩略图可打开原图。</p>
+        <ol id="refs" class="refs"></ol>
+      </aside>
+      <section class="paper" aria-label="当前提示词">
+        <div class="sticky">
+          <div class="toolbar">
+            <h3>提示词</h3>
+            <div class="actions">
+              <a id="textFile" target="_blank" rel="noopener">打开 TXT</a>
+              <button type="button" id="copy">复制本条提示词</button>
+            </div>
+          </div>
+          <p id="result" role="status" aria-live="polite"></p>
+        </div>
+        <pre id="prompt" tabindex="-1"></pre>
+      </section>
+    </div>
+  </article>
+</main>
+<script>
+'use strict';
+const jobs = [{"id": "A", "title": "车铃响了，去挑瓜", "time": "00–15 秒", "refs": ["frames/01.png", "frames/02.png", "frames/03.png"], "prompt": "【素材参考锁定】\n15秒，横屏16:9，3镜，5秒、12秒直切。@图片1定车铃、车把、她坐的位置和街景。@图片2定瓜摊、贴脸听瓜的姿势和瓜皮花纹。@图片3定院子、红盆和同一只瓜，结尾拍入水近景。落幅留一圈水纹。\n\n【全局画风】\n千禧年前后中国小城盛夏，旧CCD家用相机抓拍，高光轻溢，暗部偏青。实景、真人手、真实道具。只有一只巴掌大的二维手绘鲸鲸，保留接触阴影。宽软脸、半垂粗眼皮、灰蓝扁眼带小柔光、小W嘴、蓝发弯呆毛，白花边发带，画面右侧一枚蓝结，深蓝裙和白色蓝鲸围兜。左上斜阳穿过梧桐树，棚下留一片清凉的绿。\n\n【时间轴与运镜】\n【0–5秒】车把前方斜向后拍，28mm低机位跟车。左下银色车铃里，梧桐倒影一路掠过，阳光在铃顶闪一下。焦点从铃移到右侧的鲸鲸。她坐在前杠，两手搭在车把中间，闭眼仰脸，几缕刘海被风掀起。听见叫卖，耳鳍先动，睁眼转向画面左侧，身子还坐稳。\n【5–12秒】切进瓜堆，从两只虚焦的瓜之间看过去。选中的虎纹瓜在左，鲸鲸在右。主人的手从左边拍瓜两下再撤走。她照样拍两下，侧头把耳鳍和腮帮贴上瓜皮，软肉挤出一小团。听完问话还闭眼多听半拍，抬起脸叫一声，得意地点头。\n【12–15秒】切到家里红盆的水面近景。短卷蒂、虎纹、淡黄地斑都能认出。主人托着瓜往水里一放，松手撤开，瓜轻轻回浮。水珠溅到她脸上，她在盆右一缩脖子。第一圈水纹向外散开。\n\n【声音与口型】\n主人是画外年轻男声，普通话轻柔，不露脸。鲸鲸只在自己出声时动嘴，软糯小鼻音。\n0.1秒近处车铃叮铃两下，自行车链条与树上蝉声。2.5秒路边远处男摊贩拖长声「西瓜哎——」。5.3秒手掌低低两声咚，跟两下轻轻的啪。8秒主人问「听出来了吗？」9.7秒鲸鲸短促上扬「鲸！」10.7秒主人笑「行，听你的。」12.8秒入水声近，厨房传来炒菜声。\n\n【物理与防穿帮硬约束】\n车铃留在左侧，她不伸手够铃。选中的瓜从摊位到红盆保留卷蒂和黄斑。瓜不破开，盆里只有一颗。\n【负面词】只在指定时间切镜。禁止图像渐变、角色复制、带眼白的大圆眼、塑料玩偶感、道具穿手、镜头乱晃、屏幕文字、旁白和配乐。", "note": "图 02 是贴脸听瓜的落点。最后 3 秒只拍入水，第一圈水纹留给下一段。", "path": "视频提示词/A-车铃与瓜摊-15秒.txt"}, {"id": "B", "title": "大人怎么还没吃完", "time": "15–30 秒", "refs": ["frames/03.png", "frames/04.png"], "prompt": "【素材参考锁定】\n15秒，横屏16:9，2镜，仅4秒直切一次。@图片1定斜俯机位、凳子、红盆和瓜。@图片2定饭桌左右关系和最后一秒她趴下的表情。先让她坐直，别提前趴下。\n\n【全局画风】\n千禧年前后中国小城盛夏，旧CCD家用相机抓拍，高光轻溢，暗部偏青。实景、真人手、真实道具。只有一只巴掌大的二维手绘鲸鲸，保留接触阴影。宽软脸、半垂粗眼皮、灰蓝扁眼带小柔光、小W嘴、蓝发弯呆毛，白花边发带，画面右侧一枚蓝结，深蓝裙和白色蓝鲸围兜。斜阳从院墙上退去，桌面反光托亮她的下巴。\n\n【时间轴与运镜】\n【0–4秒】换35度斜俯中景。水纹仍在外扩，她已坐在盆右小木凳上，一手扶盆沿，另一只小手轻轻拨一下瓜侧。黄斑稍稍转开，她低头追着看。水里晚霞碎开。听见开饭声，她转头望向屋里。\n【4–15秒】跳切到饭已吃了一阵。固定低机位贴桌拍。菜盘已动过，左前景主人还剩半碗饭，中间是她的空小碗，鲸鲸在右，画面右侧脸颊粘一粒饭，左后景红盆里泡着整瓜。4–6秒她坐直，把空碗往主人那边推一小截，仰头叫。6–8秒她看一眼大碗，回头瞟红盆，再转回来。8–10.5秒左上方一双木筷夹起一小块炒蛋，她的眼睛跟着筷尖一点点升高。邻居打招呼，筷子停在半空。10.5–15秒她还仰着脸等，见主人聊起来，两只短手搭住桌边，下巴慢慢搁到桌沿，脸肉往两边摊开。最后一秒只眨一次眼。\n\n【声音与口型】\n主人是画外年轻男声，普通话轻柔，不露脸。鲸鲸只在自己出声时动嘴，软糯小鼻音。\n0.1秒厨房锅铲轻响，主人「泡凉点儿，等吃完饭再切啊。」3秒屋内稍远一声「吃饭啦！」4.5秒空碗轻擦木头，鲸鲸「鲸鲸！」5.8秒主人「我这儿还有半碗呢。」9.2秒院门外邻居「哎，吃着呢？」10.5秒主人转向院外「是啊，你吃了没？哎，对了……」尾音放轻。\n\n【物理与防穿帮硬约束】\n瓜已经在水里，不重演入水。空碗只推一次。筷子始终归主人，炒蛋绝不送到她嘴边。眼睛先动，下巴后落。趴下后保持到切镜。\n【负面词】只在指定时间切镜。禁止图像渐变、角色复制、带眼白的大圆眼、塑料玩偶感、道具穿手、镜头乱晃、屏幕文字、旁白和配乐。", "note": "从余波切入。第 4 秒跳到饭吃了一阵，后面 11 秒连续拍完。图 04 的趴脸姿势留到最后。", "path": "视频提示词/B-等大人吃饭-15秒.txt"}, {"id": "C", "title": "等到院灯亮了", "time": "30–45 秒", "refs": ["frames/04.png", "frames/05.png", "frames/06.png", "frames/07.png"], "prompt": "【素材参考锁定】\n15秒，横屏16:9，5镜，在2、5、7、11秒直切。@图片1只定饭桌右侧的脸和手。@图片2定蓝调院子与盆中灯影。@图片3只定咬完第一口的近景。@图片4定院门外远景，最后停在这里。\n\n【全局画风】\n千禧年前后中国小城盛夏，旧CCD家用相机抓拍，高光轻溢，暗部偏青。实景、真人手、真实道具。只有一只巴掌大的二维手绘鲸鲸，保留接触阴影。宽软脸、半垂粗眼皮、灰蓝扁眼带小柔光、小W嘴、蓝发弯呆毛，白花边发带，画面右侧一枚蓝结，深蓝裙和白色蓝鲸围兜。首镜留余晖。随后蓝紫暮色，檐下、桌角和脸上有暖光。\n\n【时间轴与运镜】\n【0–2秒】桌沿特写，带米粒的脸和搭着的小手。下巴仍贴着桌，眼睛还向左上望，小手蹭一下木纹。筷子留在画外。\n【2–5秒】时间跳到蓝调傍晚。切回斜俯红盆的原机位，小木凳已空。盆里仍是整瓜，晚霞已换成屋檐和一小点暖灯倒影。一阵风吹过，灯影轻颤。\n【5–7秒】切回灯下桌沿右侧。她还趴着，米粒已掉。左边大碗空了。听见搁筷，她一下坐直，眼睛亮起来，望向主人。留半拍。\n【7–11秒】随瓜裂声切灯下近景，省略分瓜。她坐在桌右小凳上，双手捧起一片尖角完整的红瓤西瓜，咬住瓜尖，放低，才露出一个小月牙缺口。两腮鼓起，嘴角挂一滴汁。听见夸奖，眯眼抬抬下巴，闭嘴哼两声。\n【11–15秒】直切院门外28mm固定远景。左侧门框遮住主人的脸，蒲扇慢慢送来一阵风，又掀起她那几缕刘海。她低下头，沿着同一个缺口接着啃。碗摞在桌上，右墙边自行车停稳。末秒留住灯下的她，只听扇声和夜虫。\n\n【声音与口型】\n主人是画外年轻男声，普通话轻柔，不露脸。鲸鲸只在自己出声时动嘴，软糯小鼻音。\n0秒院外闲聊只剩听不清的尾声。2秒蝉声退远，夜虫轻鸣。5.3秒画外清楚一声筷子搁碗。6.9秒瓜开时一声脆裂。7.5秒画外主人轻咬一口，随后是鲸鲸近处的沙沙声。8.6秒主人含笑说「哟，还真挺甜。」10.3秒鲸鲸闭嘴轻哼「嗯哼～」，尾音接过切点。11.3秒蒲扇拂动，巷外另一辆车的铃从远处经过。\n\n【物理与防穿帮硬约束】\n开头不重演推碗。红盆镜头无人，整瓜仍在水里。咬前瓜尖完整，咬后缺口不复原。末镜无整瓜，主人在左，鲸鲸在右。\n【负面词】只在指定时间切镜。禁止图像渐变、角色复制、带眼白的大圆眼、塑料玩偶感、道具穿手、镜头乱晃、屏幕文字、旁白和配乐。", "note": "开头收紧到脸。空凳后切回饭桌，她听见搁筷才坐直。图 06 的缺口要等咬完才出现。图 07 选院门外的远景。", "path": "视频提示词/C-等到院灯亮了-15秒.txt"}, {"id": "整片", "title": "等吃完饭再切", "time": "00–45 秒", "refs": ["frames/01.png", "frames/02.png", "frames/03.png", "frames/04.png", "frames/05.png", "frames/06.png", "frames/07.png"], "prompt": "【素材参考锁定】\n45秒，横屏16:9，10个连续表演的镜头，仅在5、12、15、19、30、32、35、37、41秒直切。@图片1定开场车铃和坐姿。@图片2定瓜摊、整瓜与听瓜姿势。@图片3定夕阳下红盆与小凳。@图片4定饭桌方位及趴下后的神态。@图片5定同一机位天黑后的空凳与灯影。@图片6定吃下第一口以后的缺口和鼓腮。@图片7定院门外远景收尾。\n\n【全局画风】\n千禧年前后中国小城盛夏，旧CCD家用相机抓拍，高光轻溢，暗部偏青。实景、真人手、真实道具。只有一只巴掌大的二维手绘鲸鲸，保留接触阴影。宽软脸、半垂粗眼皮、灰蓝扁眼带小柔光、小W嘴、蓝发弯呆毛，白花边发带，画面右侧一枚蓝结，深蓝裙和白色蓝鲸围兜。树荫青绿，斜阳照进院子，时间跳切后只剩蓝紫暮色和檐下暖灯。\n\n【时间轴与运镜】\n【0–5秒】车把前方斜向后拍，28mm低机位跟车。左下银色车铃里，梧桐倒影一路掠过，阳光在铃顶闪一下。焦点从铃移到右侧的鲸鲸。她坐在前杠，两手搭在车把中间，闭眼仰脸，几缕刘海被风掀起。听见叫卖，耳鳍先动，睁眼转向画面左侧，身子还坐稳。\n【5–12秒】切进瓜堆，从两只虚焦的瓜之间看过去。选中的虎纹瓜在左，鲸鲸在右。主人的手从左边拍瓜两下再撤走。她照样拍两下，侧头把耳鳍和腮帮贴上瓜皮，软肉挤出一小团。听完问话还闭眼多听半拍，抬起脸叫一声，得意地点头。\n【12–15秒】切到家里红盆的水面近景。短卷蒂、虎纹、淡黄地斑都能认出。主人托着瓜往水里一放，松手撤开，瓜轻轻回浮。水珠溅到她脸上，她在盆右一缩脖子。第一圈水纹向外散开。\n【15–19秒】换35度斜俯中景。水纹仍在外扩，她已坐在盆右小木凳上，一手扶盆沿，另一只小手轻轻拨一下瓜侧。黄斑稍稍转开，她低头追着看。水里晚霞碎开。听见开饭声，她转头望向屋里。\n【19–30秒】跳切到饭已吃了一阵。固定低机位贴桌拍。菜盘已动过，左前景主人还剩半碗饭，中间是她的空小碗，鲸鲸在右，画面右侧脸颊粘一粒饭，左后景红盆里泡着整瓜。19–21秒她坐直，把空碗往主人那边推一小截，仰头叫。21–23秒她看一眼大碗，回头瞟红盆，再转回来。23–25.5秒左上方一双木筷夹起一小块炒蛋，她的眼睛跟着筷尖一点点升高。邻居打招呼，筷子停在半空。25.5–30秒她还仰着脸等，见主人聊起来，两只短手搭住桌边，下巴慢慢搁到桌沿，脸肉往两边摊开。最后一秒只眨一次眼。\n【30–32秒】桌沿特写，带米粒的脸和搭着的小手。下巴仍贴着桌，眼睛还向左上望，小手蹭一下木纹。筷子留在画外。\n【32–35秒】时间跳到蓝调傍晚。切回斜俯红盆的原机位，小木凳已空。盆里仍是整瓜，晚霞已换成屋檐和一小点暖灯倒影。一阵风吹过，灯影轻颤。\n【35–37秒】切回灯下桌沿右侧。她还趴着，米粒已掉。左边大碗空了。听见搁筷，她一下坐直，眼睛亮起来，望向主人。留半拍。\n【37–41秒】随瓜裂声切灯下近景，省略分瓜。她坐在桌右小凳上，双手捧起一片尖角完整的红瓤西瓜，咬住瓜尖，放低，才露出一个小月牙缺口。两腮鼓起，嘴角挂一滴汁。听见夸奖，眯眼抬抬下巴，闭嘴哼两声。\n【41–45秒】直切院门外28mm固定远景。左侧门框遮住主人的脸，蒲扇慢慢送来一阵风，又掀起她那几缕刘海。她低下头，沿着同一个缺口接着啃。碗摞在桌上，右墙边自行车停稳。末秒留住灯下的她，只听扇声和夜虫。\n\n【声音与口型】\n主人是画外年轻男声，普通话轻柔，不露脸。鲸鲸只在自己出声时动嘴，软糯小鼻音。\n0.1秒近处车铃叮铃两下，自行车链条与树上蝉声。2.5秒路边远处男摊贩拖长声「西瓜哎——」。5.3秒手掌低低两声咚，跟两下轻轻的啪。8秒主人问「听出来了吗？」9.7秒鲸鲸短促上扬「鲸！」10.7秒主人笑「行，听你的。」12.8秒入水声近，厨房传来炒菜声。15.1秒厨房锅铲轻响，主人「泡凉点儿，等吃完饭再切啊。」18秒屋内稍远一声「吃饭啦！」19.5秒空碗轻擦木头，鲸鲸「鲸鲸！」20.8秒主人「我这儿还有半碗呢。」24.2秒院门外邻居「哎，吃着呢？」25.5秒主人转向院外「是啊，你吃了没？哎，对了……」尾音放轻。30秒院外闲聊只剩听不清的尾声。32秒蝉声退远，夜虫轻鸣。35.3秒画外清楚一声筷子搁碗。36.9秒瓜开时一声脆裂。37.5秒画外主人轻咬一口，随后是鲸鲸近处的沙沙声。38.6秒主人含笑说「哟，还真挺甜。」40.3秒鲸鲸闭嘴轻哼「嗯哼～」，尾音接过切点。41.3秒蒲扇拂动，巷外另一辆车的铃从远处经过。\n\n【物理与防穿帮硬约束】\n卷蒂虎纹瓜只入水一次。筷子由主人拿着，不给鲸鲸喂蛋。空镜凳空、瓜在。第一口之前瓜尖完整，咬痕只增不减。末镜不再有整瓜。\n【负面词】只在指定时间切镜。禁止图像渐变、角色复制、带眼白的大圆眼、塑料玩偶感、道具穿手、镜头乱晃、屏幕文字、旁白和配乐。", "note": "HappyWan 整片稿。七张图按文件名顺序添加，七张定稿共十个镜头，饭桌切到灯影时已入夜。", "path": "视频提示词/HappyWan-等吃完饭再切-45秒.txt"}];
+const el = id => document.getElementById(id);
+const text = el('prompt'), copy = el('copy'), result = el('result');
+let current = 0, version = 0, timer;
+const tabs = jobs.map((job, i) => {
+  const tab = document.createElement('button');
+  const name = i === 3 ? '整片' : job.id;
+  tab.type = 'button';
+  tab.id = 'tab-' + i;
+  tab.setAttribute('role','tab');
+  tab.setAttribute('aria-controls','job');
+  tab.title = name + '　' + job.title;
+  tab.setAttribute('aria-label', tab.title);
+  const key = document.createElement('b'), label = document.createElement('span');
+  key.textContent = name;
+  label.textContent = job.title === name ? '' : job.title;
+  tab.append(key, label);
+  tab.addEventListener('click', () => show(i));
+  tab.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const n = jobs.length;
+    const next = {ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[event.key];
+    if (typeof next !== 'number') return;
+    event.preventDefault();
+    tabs[next].focus();
+    show(next);
+  });
+  el('tabs').appendChild(tab);
+  return tab;
+});
+function show(i) {
+  const job = jobs[i];
+  current = i;
+  version++;
+  clearTimeout(timer);
+  copy.disabled = false;
+  result.textContent = '';
+  tabs.forEach((tab, index) => {
+    tab.setAttribute('aria-selected',String(index === i));
+    tab.tabIndex = index === i ? 0 : -1;
+  });
+  el('job').setAttribute('aria-labelledby',tabs[i].id);
+  el('title').textContent = job.title;
+  el('time').textContent = job.time;
+  el('note').textContent = job.note || '';
+  el('textFile').href = job.path;
+  text.textContent = job.prompt;
+  const refs = el('refs');
+  refs.textContent = '';
+  job.refs.forEach((file,index) => {
+    const li = document.createElement('li'), link = document.createElement('a');
+    const img = document.createElement('img'), caption = document.createElement('span');
+    const id = document.createElement('span'), filename = document.createElement('code');
+    id.textContent = '@图片' + (index+1);
+    filename.textContent = file.split('/').pop();
+    caption.className = 'reftext';
+    caption.append(id, filename);
+    img.alt = '';
+    img.src = file;
+    link.href = file;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.append(img, caption);
+    li.appendChild(link);
+    refs.appendChild(li);
+  });
+}
+function selectText() {
+  text.focus({preventScroll:true});
+  const range = document.createRange();
+  range.selectNodeContents(text);
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+copy.addEventListener('click', async () => {
+  const id = version, prompt = jobs[current].prompt;
+  let success = false;
+  clearTimeout(timer);
+  result.textContent = '';
+  copy.disabled = true;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(prompt);
+      success = true;
+    }
+  } catch (_) {}
+  if (version !== id) return;
+  if (!success) {
+    try {
+      selectText();
+      success = document.execCommand('copy');
+    } catch (_) {}
+    if (success) window.getSelection().removeAllRanges();
+  }
+  copy.disabled = false;
+  if (success) {
+    result.textContent = '已复制本条提示词';
+    timer = setTimeout(() => { result.textContent = ''; },2400);
+  } else {
+    result.textContent = '已全选提示词，按 ⌘C 或 Ctrl+C 复制。手机可长按选区复制。';
+    selectText();
+  }
+});
+let start = 0;
+try {
+  const key = decodeURIComponent(location.hash.slice(1));
+  const match = jobs.findIndex(job => job.id === key);
+  if (key === '整片') start = 3;
+  else if (match >= 0) start = match;
+} catch (_) {}
+show(start);
+</script>
+</body>
+</html>

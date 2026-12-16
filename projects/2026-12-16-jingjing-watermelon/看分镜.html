@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e8">
+<title>等吃完饭再切 · 鲸鲸的夏天</title>
+<style>
+  :root {
+    --paper:#f4f1e8; --ink:#282e2b; --muted:#64665f; --red:#a3432b;
+    --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC",serif;
+    --edge:clamp(14px,4vw,64px);
+    --room:clamp(230px,calc(25vh + 87px),366px);
+    --wide:min(1290px,max(600px,calc((100vh - var(--room)) * 1.77778)));
+  }
+  @supports (height:100svh) {
+    :root { --wide:min(1290px,max(600px,calc((100svh - var(--room)) * 1.77778))); }
+  }
+  * { box-sizing:border-box }
+  body {
+    margin:0; min-height:100vh; color:var(--ink); background:var(--paper);
+    font:15px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased; font-variant-numeric:tabular-nums;
+  }
+  main {
+    margin:auto; width:min(var(--wide),100% - 2 * var(--edge));
+    padding:clamp(20px,3.6vh,44px) 0 max(24px,env(safe-area-inset-bottom));
+  }
+  a,button { color:inherit; -webkit-tap-highlight-color:transparent; touch-action:manipulation }
+  a { text-decoration:none }
+  button { cursor:pointer; background:none; padding:0; border:0; font:inherit }
+  :focus-visible { outline:2px solid var(--red); outline-offset:4px }
+  header,.details,.info,.controls,.original,.control { display:flex; align-items:center }
+  header,.details { justify-content:space-between }
+  header { gap:14px; margin:0 0 clamp(14px,2vh,22px) }
+  h1,h2,p,figure { margin:0 }
+  h1,h2 { font-family:var(--serif); font-weight:600 }
+  h1 { font-size:clamp(26px,2.35vw,36px); line-height:1.18; letter-spacing:.075em }
+  .series { font-size:12px; letter-spacing:.24em; color:var(--red); margin-bottom:6px }
+  .original { gap:7px; color:var(--muted); font-size:13px; min-height:44px; align-self:flex-end }
+  .original::after { content:"↗"; font:18px/1 Arial,sans-serif }
+  .photo {
+    display:block; position:relative; padding:clamp(5px,.66vw,10px); background:#fffdf7;
+    box-shadow:0 0 0 1px #31220e0d,0 2px 4px #31220e0b,0 8px 20px -9px #31220e33;
+    cursor:zoom-in; touch-action:pan-y pinch-zoom; user-select:none;
+  }
+  .photo img {
+    display:block; width:100%; aspect-ratio:16/9; object-fit:contain;
+    pointer-events:none; color:var(--muted); text-align:center;
+  }
+  .details { min-height:clamp(68px,8vh,84px); gap:12px; padding:0 1px }
+  .info { gap:clamp(14px,1.7vw,25px); min-width:0 }
+  .ordinal,.time { font:13px/1.4 "SFMono-Regular",Consolas,monospace; color:var(--muted); white-space:nowrap }
+  .time { white-space:normal; text-wrap:balance }
+  .ordinal b { color:var(--red); font-weight:600; font-size:16px }
+  .ordinal i { font-style:normal; padding:0 .4em; opacity:.65 }
+  h2 { font-size:clamp(19px,1.55vw,23px); line-height:1.3; letter-spacing:.04em }
+  .controls { gap:18px }
+  .control { justify-content:center; gap:8px; min-height:44px; min-width:44px; font-size:13px }
+  .control::before { content:""; border:solid currentColor; border-width:0 0 1.5px 1.5px; width:8px; height:8px; transform:rotate(45deg) }
+  .next::before { order:1; transform:rotate(225deg) }
+  .strip { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(6px,1.1vw,17px); margin:0 3px }
+  .thumb { min-width:0; display:block; position:relative; box-shadow:0 1px 2px #31220e13 }
+  .thumb img { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; background:#fffdf7 }
+  .thumb[aria-current="true"] { outline:2px solid var(--red); outline-offset:3px }
+  .thumb:focus-visible { box-shadow:0 0 0 3px var(--ink) }
+  @media (hover:hover) {
+    .control:hover,.original:hover { color:var(--red) }
+    .thumb:hover { outline:1px solid var(--red); outline-offset:3px }
+  }
+  @media (max-width:660px) {
+    main { padding-top:max(26px,env(safe-area-inset-top)) }
+    .series { font-size:11px }
+    .details { padding:15px 0 19px; gap:4px }
+    .info { display:grid; grid-template-columns:auto 1fr; column-gap:12px; row-gap:2px }
+    .time { grid-column:2; font-size:12px }
+    .ordinal { font-size:11px }
+    .ordinal b { font-size:14px }
+    .ordinal i { padding:0 3px }
+    .controls { gap:0; margin-right:-10px }
+    .control span { display:none }
+    .control::before { width:11px; height:11px }
+    .strip { grid-template-columns:repeat(4,minmax(0,1fr)); gap:13px 11px }
+    .thumb { min-height:40px }
+    .thumb img { height:100% }
+    h2 { font-size:18px }
+  }
+  @media (max-width:360px) {
+    .info { column-gap:8px }
+    h2 { font-size:16px }
+    .control { min-width:39px }
+  }
+  @media (orientation:landscape) and (max-height:520px) {
+    main { padding-top:12px; width:min(100% - 28px, max(470px,calc((100svh - 72px) * 1.77778))); }
+    header { margin-bottom:10px }
+    h1 { font-size:21px }
+    .series { display:none }
+    .original { min-height:28px }
+    .details { min-height:54px; padding:0 }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div><p class="series">鲸鲸的夏天</p><h1>等吃完饭再切</h1></div>
+    <a class="original" id="original" href="frames/01.png" target="_blank" rel="noopener">查看原图</a>
+  </header>
+  <figure>
+    <a class="photo" id="photo" href="frames/01.png" target="_blank" rel="noopener" aria-label="打开当前帧原图">
+      <img id="hero" src="frames/01.png" alt="夏日树荫下，鲸鲸坐在自行车前杠上吹风" fetchpriority="high" draggable="false">
+    </a>
+    <figcaption class="details">
+      <div class="info" role="status" aria-live="polite" aria-atomic="true">
+        <span class="ordinal"><b id="number">01</b><i>/</i>07</span>
+        <h2 id="caption">车把上的风</h2>
+        <span class="time" id="time">00–05 秒</span>
+      </div>
+      <div class="controls">
+        <button type="button" class="control prev" id="prev" aria-label="上一张" title="上一张（←）"><span>上一张</span></button>
+        <button type="button" class="control next" id="next" aria-label="下一张" title="下一张（→）"><span>下一张</span></button>
+      </div>
+    </figcaption>
+  </figure>
+  <nav class="strip" aria-label="七帧分镜" id="strip"></nav>
+</main>
+<script>
+  'use strict';
+  const frames = [
+    ['00–05','车把上的风','夏日树荫下，鲸鲸坐在自行车前杠上吹风'],
+    ['05–12','听听甜不甜','西瓜摊前，鲸鲸把脸贴在瓜皮上'],
+    ['12–19','一盆晚霞','夕阳下，鲸鲸轻轻拨动红盆里的西瓜'],
+    ['19–32','还剩半碗饭','小饭桌边，鲸鲸等着大人放下筷子'],
+    ['32–35','水里的灯','天色渐蓝，灯映在水里。35–37 秒切回饭桌，鲸鲸听见搁筷，马上坐直'],
+    ['37–41','第一口','鲸鲸终于吃到了自己挑的西瓜'],
+    ['41–45','蒲扇里的风','从院门外望去，鲸鲸在晚风和蒲扇下吃瓜']
+  ];
+  const byId = id => document.getElementById(id);
+  const idOf = i => String(i+1).padStart(2,'0');
+  const srcOf = i => 'frames/' + idOf(i) + '.png';
+  const photo = byId('photo'), hero = byId('hero'), strip = byId('strip');
+  let current = 0;
+  const thumbs = frames.map(([time, title], i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'thumb';
+    button.title = idOf(i) + '　' + title + '　' + time + ' 秒';
+    button.setAttribute('aria-label', button.title);
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = srcOf(i);
+    button.appendChild(img);
+    button.addEventListener('click', () => show(i));
+    strip.appendChild(button);
+    return button;
+  });
+  function show(index) {
+    current = (index + frames.length) % frames.length;
+    const [time, title, alt] = frames[current];
+    const file = srcOf(current);
+    if (hero.getAttribute('src') !== file) hero.src = file;
+    hero.alt = alt;
+    photo.href = byId('original').href = file;
+    byId('number').textContent = idOf(current);
+    byId('caption').textContent = title;
+    byId('time').textContent = time + ' 秒' + (current === 4 ? ' · 35–37 秒回饭桌听搁筷' : '');
+    thumbs.forEach((button, i) => button.setAttribute('aria-current', String(i === current)));
+  }
+  const hash = location.hash.slice(1);
+  show(/^0?[1-7]$/.test(hash) ? Number(hash)-1 : 0);
+  byId('prev').addEventListener('click', () => show(current-1));
+  byId('next').addEventListener('click', () => show(current+1));
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const to = {ArrowLeft:current-1, ArrowRight:current+1, Home:0, End:frames.length-1}[event.key];
+    if (typeof to !== 'number') return;
+    event.preventDefault();
+    show(to);
+    if (strip.contains(document.activeElement)) thumbs[current].focus({preventScroll:true});
+  });
+  let start = null, justSwiped = false;
+  photo.addEventListener('touchstart', e => {
+    justSwiped = false;
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  photo.addEventListener('touchcancel', () => { start = null; }, {passive:true});
+  photo.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      justSwiped = true;
+      show(current + (dx < 0 ? 1 : -1));
+    }
+  }, {passive:true});
+  photo.addEventListener('click', event => {
+    if (justSwiped && event.detail !== 0) event.preventDefault();
+    justSwiped = false;
+  });
+</script>
+</body>
+</html>
