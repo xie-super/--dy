@@ -1,0 +1,227 @@
+{
+  "project_id": "2026-12-17-jingjing-hopscotch",
+  "title": "先别夸我呀",
+  "status": "prompts_and_reference_images_only",
+  "aspect_ratio": "16:9",
+  "resolution": "1080P",
+  "total_duration_sec": 48,
+  "video_prompt_dialect": "happywan",
+  "model": "alibaba/happywan",
+  "endpoint": "alibaba/happywan/generation",
+  "execution_mode": "5-segment-reference",
+  "storyboard": "先别夸我呀-导演试读.html",
+  "subtitle_draft": "对白与拟声-预排.srt",
+  "segments": [
+    {
+      "id": "part_a",
+      "label": "一夸就压线",
+      "mode": "reference",
+      "start_sec": 0,
+      "duration_sec": 12,
+      "aspect_ratio": "16:9",
+      "resolution": "1080P",
+      "generate_audio": true,
+      "images": [
+        "参考图/01-院子与格子.png",
+        "参考图/02-冰棍篇鲸鲸.png",
+        "参考图/03-叉腰表演.png",
+        "参考图/04-尾巴压线.png"
+      ],
+      "image_roles": {
+        "图1": "锁定院子、夕阳、格子布局和人物比例，忽略树下起始姿势。",
+        "图2": "只锁定冰棍篇外形、深蓝发和服装，忽略硬币与坐姿。",
+        "图3": "只看叉腰、仰脸、瞄尾巴、鼓腮的表演顺序，画面中只有一只鲸鲸。",
+        "图4": "只用于第三下尾拍与最后双格短竖线的接触，两鞋各在格内。"
+      },
+      "prompt_section": "A　一夸就压线　｜　全片 00–12 秒",
+      "prompt_file": "分段提示词/A-一夸就压线-12秒.txt",
+      "shots": [
+        {
+          "start_sec": 0,
+          "end_sec": 0.7,
+          "label": "腾空偷瞄主人",
+          "reference_index": 2
+        },
+        {
+          "start_sec": 0.7,
+          "end_sec": 3.65,
+          "label": "双脚落稳，叉腰仰脸等夸",
+          "reference_index": 3
+        },
+        {
+          "start_sec": 3.65,
+          "end_sec": 5.65,
+          "label": "两轻一重，尾鳍拍中竖线",
+          "reference_index": 4
+        },
+        {
+          "start_sec": 5.65,
+          "end_sec": 12,
+          "label": "听到线才瞄，叉腰抬眼顶嘴",
+          "reference_index": 3
+        }
+      ]
+    },
+    {
+      "id": "part_b",
+      "label": "得看着我",
+      "mode": "reference",
+      "start_sec": 12,
+      "duration_sec": 6,
+      "aspect_ratio": "16:9",
+      "resolution": "1080P",
+      "generate_audio": true,
+      "images": [
+        "参考图/01-院子与格子.png",
+        "参考图/02-冰棍篇鲸鲸.png"
+      ],
+      "image_roles": {
+        "图1": "锁定院子、夕阳、格子布局和人物比例，忽略树下起始姿势。",
+        "图2": "只锁定冰棍篇外形、深蓝发和服装，忽略硬币与坐姿。"
+      },
+      "prompt_section": "B　得看着我　｜　全片 12–18 秒",
+      "prompt_file": "分段提示词/B-得看着我-6秒.txt",
+      "shots": [
+        {
+          "start_sec": 0,
+          "end_sec": 3.45,
+          "label": "从左边退出，沿场外跑回起点",
+          "reference_index": 1
+        },
+        {
+          "start_sec": 3.45,
+          "end_sec": 6,
+          "label": "抢着叫主人看",
+          "reference_index": 2
+        }
+      ]
+    },
+    {
+      "id": "part_c",
+      "label": "第二趟完整六跳",
+      "mode": "reference",
+      "start_sec": 18,
+      "duration_sec": 12,
+      "aspect_ratio": "16:9",
+      "resolution": "1080P",
+      "generate_audio": true,
+      "images": [
+        "参考图/01-院子与格子.png",
+        "参考图/02-冰棍篇鲸鲸.png",
+        "C-六跳落脚顺序.png"
+      ],
+      "image_roles": {
+        "图1": "锁定院子、夕阳、格子布局和人物比例，忽略树下起始姿势。",
+        "图2": "只锁定冰棍篇外形、深蓝发和服装，忽略硬币与坐姿。",
+        "图3": "只管六次落地和脚序。标注、脚印和色块均不进入画面。"
+      },
+      "prompt_section": "C　第二趟完整六跳　｜　全片 18–30 秒",
+      "prompt_file": "分段提示词/C-第二趟完整六跳-12秒.txt",
+      "shots": [
+        {
+          "start_sec": 0,
+          "end_sec": 12,
+          "label": "高后方一镜到底。第四跳停住看手影，接第五跳和第六跳",
+          "reference_index": 3
+        }
+      ],
+      "landings": [
+        {
+          "time_sec": 1,
+          "feet": "right"
+        },
+        {
+          "time_sec": 2,
+          "feet": "right"
+        },
+        {
+          "time_sec": 3,
+          "feet": "right"
+        },
+        {
+          "time_sec": 4,
+          "feet": "both"
+        },
+        {
+          "time_sec": 10,
+          "feet": "right"
+        },
+        {
+          "time_sec": 11,
+          "feet": "both"
+        }
+      ]
+    },
+    {
+      "id": "part_d",
+      "label": "出线还要挪半步",
+      "mode": "reference",
+      "start_sec": 30,
+      "duration_sec": 8,
+      "aspect_ratio": "16:9",
+      "resolution": "1080P",
+      "generate_audio": true,
+      "images": [
+        "参考图/01-院子与格子.png",
+        "参考图/02-冰棍篇鲸鲸.png"
+      ],
+      "image_roles": {
+        "图1": "锁定院子、夕阳、格子布局和人物比例，忽略树下起始姿势。",
+        "图2": "只锁定冰棍篇外形、深蓝发和服装，忽略硬币与坐姿。"
+      },
+      "prompt_section": "D　出线还要挪半步　｜　全片 30–38 秒",
+      "prompt_file": "分段提示词/D-出线还要挪半步-8秒.txt",
+      "shots": [
+        {
+          "start_sec": 0,
+          "end_sec": 2.8,
+          "label": "检查两只鞋和尾巴",
+          "reference_index": 2
+        },
+        {
+          "start_sec": 2.8,
+          "end_sec": 8,
+          "label": "从右侧跃出，格外再挪半步",
+          "reference_index": 1
+        }
+      ]
+    },
+    {
+      "id": "part_e",
+      "label": "现在可以夸了",
+      "mode": "reference",
+      "start_sec": 38,
+      "duration_sec": 10,
+      "aspect_ratio": "16:9",
+      "resolution": "1080P",
+      "generate_audio": true,
+      "images": [
+        "参考图/01-院子与格子.png",
+        "参考图/02-冰棍篇鲸鲸.png"
+      ],
+      "image_roles": {
+        "图1": "锁定院子、夕阳、格子布局和人物比例，忽略树下起始姿势。",
+        "图2": "只锁定冰棍篇外形、深蓝发和服装，忽略硬币与坐姿。"
+      },
+      "prompt_section": "E　现在可以夸了　｜　全片 38–48 秒",
+      "prompt_file": "分段提示词/E-现在可以夸了-10秒.txt",
+      "shots": [
+        {
+          "start_sec": 0,
+          "end_sec": 4.9,
+          "label": "黄土上叉腰，尽情拍尾巴",
+          "reference_index": 2
+        },
+        {
+          "start_sec": 4.9,
+          "end_sec": 10,
+          "label": "两只手抱住真拇指",
+          "reference_index": 2
+        }
+      ]
+    }
+  ],
+  "image_prompts": [
+    "关键帧与生图提示词.md"
+  ]
+}

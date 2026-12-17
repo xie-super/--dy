@@ -4,6 +4,7 @@
 
 ## 鲸鲸的生活日记
 
+- [《先别夸我呀》](projects/2026-12-17-jingjing-hopscotch/) · 48 秒跳房子，HappyWan 1080P 五段制作稿。[视频提示词](projects/2026-12-17-jingjing-hopscotch/PROMPT.md) · [六跳落脚图](projects/2026-12-17-jingjing-hopscotch/C-六跳落脚顺序.png) · [机读清单](projects/2026-12-17-jingjing-hopscotch/MANIFEST.json)
 - [《等吃完饭再切》](projects/2026-12-16-jingjing-watermelon/) · 45 秒夏日小院短片，七张定稿。[视频提示词](projects/2026-12-16-jingjing-watermelon/PROMPT.md) · [Seedance 三段](projects/2026-12-16-jingjing-watermelon/MANIFEST.json) · [HappyWan 整片](projects/2026-12-16-jingjing-watermelon/MANIFEST.happywan.json)
 - [《鲸鲸发现了我的开关》](projects/2026-12-15-jingjing-shadow/) · 38 秒河堤夕阳短片，HappyWan 单段六镜制作稿。[视频提示词](projects/2026-12-15-jingjing-shadow/PROMPT.md) · [六张关键帧](projects/2026-12-15-jingjing-shadow/frames/) · [机读清单](projects/2026-12-15-jingjing-shadow/MANIFEST.json)
 - [《两边都晒着呢》](projects/2026-12-15-jingjing-shade/) · 34 秒横屏制作稿，三段分别为 10、12、12 秒。[视频提示词](projects/2026-12-15-jingjing-shade/PROMPT.md) · [六张关键帧](projects/2026-12-15-jingjing-shade/frames/) · [机读清单](projects/2026-12-15-jingjing-shade/MANIFEST.json)
