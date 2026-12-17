@@ -1,7 +1,7 @@
 {
   "project_id": "2026-12-17-jingjing-hopscotch",
   "title": "先别夸我呀",
-  "status": "prompts_and_reference_images_only",
+  "status": "keyframes_and_prompts_ready",
   "aspect_ratio": "16:9",
   "resolution": "1080P",
   "total_duration_sec": 48,
@@ -22,16 +22,20 @@
       "resolution": "1080P",
       "generate_audio": true,
       "images": [
-        "参考图/01-院子与格子.png",
-        "参考图/02-冰棍篇鲸鲸.png",
-        "参考图/03-叉腰表演.png",
-        "参考图/04-尾巴压线.png"
+        "frames/01.png",
+        "frames/02.png",
+        "frames/03.png",
+        "frames/04.png",
+        "frames/05.png",
+        "frames/06.png"
       ],
       "image_roles": {
-        "图1": "锁定院子、夕阳、格子布局和人物比例，忽略树下起始姿势。",
-        "图2": "只锁定冰棍篇外形、深蓝发和服装，忽略硬币与坐姿。",
-        "图3": "只看叉腰、仰脸、瞄尾巴、鼓腮的表演顺序，画面中只有一只鲸鲸。",
-        "图4": "只用于第三下尾拍与最后双格短竖线的接触，两鞋各在格内。"
+        "@图片1": "0.00 秒　侧面贴近地面，起画双鞋已经离土，发梢被斜阳照透。她飞在半空，眼睛先溜向主人，嘴角偷偷一翘。",
+        "@图片2": "1.40 秒　切到院门一侧朝树下拍。两只布鞋隔着短竖线落稳，小手叉腰，挺肚子，闭眼仰起下巴，脸颊被一小块光照亮。",
+        "@图片3": "3.65 秒　从鞋跟后贴地拍，两鞋保持间距。尾巴从裙后自然伸出，尾鳍和影子之间看得见一线亮土，短竖线露出来。",
+        "@图片4": "5.03 秒　沿用同一机位和鞋位。尾鳍正中压住两鞋之间的短竖线，前后横线仍然干净。只拍尾鳍压下的瞬间。",
+        "@图片5": "7.40 秒　切回等夸时的正面机位，双手仍叉腰。笑僵住，偏头往肩后偷看，嘴巴圆了一点。双鞋和木凳都不挪。",
+        "@图片6": "7.75 秒　仍是那双撑在腰上的小手。脸忽然抬起来，粗上眼皮一压，鼓起肉腮盯着主人，呆毛还在弹。"
       },
       "prompt_section": "A　一夸就压线　｜　全片 00–12 秒",
       "prompt_file": "分段提示词/A-一夸就压线-12秒.txt",
@@ -40,27 +44,87 @@
           "start_sec": 0,
           "end_sec": 0.7,
           "label": "腾空偷瞄主人",
-          "reference_index": 2
+          "reference_index": 1,
+          "reference_indices": [
+            1
+          ]
         },
         {
           "start_sec": 0.7,
           "end_sec": 3.65,
           "label": "双脚落稳，叉腰仰脸等夸",
-          "reference_index": 3
+          "reference_index": 2,
+          "reference_indices": [
+            2
+          ]
         },
         {
           "start_sec": 3.65,
           "end_sec": 5.65,
           "label": "两轻一重，尾鳍拍中竖线",
-          "reference_index": 4
+          "reference_index": 3,
+          "reference_indices": [
+            3,
+            4
+          ]
         },
         {
           "start_sec": 5.65,
           "end_sec": 12,
           "label": "听到线才瞄，叉腰抬眼顶嘴",
-          "reference_index": 3
+          "reference_index": 2,
+          "reference_indices": [
+            2,
+            5,
+            6
+          ]
         }
-      ]
+      ],
+      "frame_schedule": [
+        {
+          "time_sec": 0,
+          "image_index": 1,
+          "file": "frames/01.png",
+          "label": "偷瞄"
+        },
+        {
+          "time_sec": 1.4,
+          "image_index": 2,
+          "file": "frames/02.png",
+          "label": "等夸"
+        },
+        {
+          "time_sec": 3.65,
+          "image_index": 3,
+          "file": "frames/03.png",
+          "label": "尾巴悬空"
+        },
+        {
+          "time_sec": 5.03,
+          "image_index": 4,
+          "file": "frames/04.png",
+          "label": "第三下压线"
+        },
+        {
+          "time_sec": 5.65,
+          "image_index": 2,
+          "file": "frames/02.png",
+          "label": "还在等夸"
+        },
+        {
+          "time_sec": 7.4,
+          "image_index": 5,
+          "file": "frames/05.png",
+          "label": "心虚地瞄"
+        },
+        {
+          "time_sec": 7.75,
+          "image_index": 6,
+          "file": "frames/06.png",
+          "label": "奶凶顶嘴"
+        }
+      ],
+      "auxiliary_indices": []
     },
     {
       "id": "part_b",
@@ -72,12 +136,12 @@
       "resolution": "1080P",
       "generate_audio": true,
       "images": [
-        "参考图/01-院子与格子.png",
-        "参考图/02-冰棍篇鲸鲸.png"
+        "frames/07.png",
+        "frames/08.png"
       ],
       "image_roles": {
-        "图1": "锁定院子、夕阳、格子布局和人物比例，忽略树下起始姿势。",
-        "图2": "只锁定冰棍篇外形、深蓝发和服装，忽略硬币与坐姿。"
+        "@图片1": "1.75 秒　朝绿门看全场，鲸鲸在左侧树和格子外边之间小跑，扭头喊主人。前方起线和右边粉笔头都在。",
+        "@图片2": "4.50 秒　从起线这一头俯看，她已跑到白线外，仰头伸两只小手把主人叫回来。第一格和那截粉笔在身后。"
       },
       "prompt_section": "B　得看着我　｜　全片 12–18 秒",
       "prompt_file": "分段提示词/B-得看着我-6秒.txt",
@@ -86,15 +150,36 @@
           "start_sec": 0,
           "end_sec": 3.45,
           "label": "从左边退出，沿场外跑回起点",
-          "reference_index": 1
+          "reference_index": 1,
+          "reference_indices": [
+            1
+          ]
         },
         {
           "start_sec": 3.45,
           "end_sec": 6,
           "label": "抢着叫主人看",
-          "reference_index": 2
+          "reference_index": 2,
+          "reference_indices": [
+            2
+          ]
         }
-      ]
+      ],
+      "frame_schedule": [
+        {
+          "time_sec": 1.75,
+          "image_index": 1,
+          "file": "frames/07.png",
+          "label": "绕场跑回来"
+        },
+        {
+          "time_sec": 4.5,
+          "image_index": 2,
+          "file": "frames/08.png",
+          "label": "你得看"
+        }
+      ],
+      "auxiliary_indices": []
     },
     {
       "id": "part_c",
@@ -106,14 +191,26 @@
       "resolution": "1080P",
       "generate_audio": true,
       "images": [
-        "参考图/01-院子与格子.png",
-        "参考图/02-冰棍篇鲸鲸.png",
+        "frames/09.png",
+        "frames/10.png",
+        "frames/11.png",
+        "frames/12.png",
+        "frames/13.png",
+        "frames/14.png",
+        "frames/15.png",
+        "frames/16.png",
         "C-六跳落脚顺序.png"
       ],
       "image_roles": {
-        "图1": "锁定院子、夕阳、格子布局和人物比例，忽略树下起始姿势。",
-        "图2": "只锁定冰棍篇外形、深蓝发和服装，忽略硬币与坐姿。",
-        "图3": "只管六次落地和脚序。标注、脚印和色块均不进入画面。"
+        "@图片1": "0.00 秒　固定机位从背后看向院门。起线前的黄土上右鞋撑住、左鞋抬起，尾巴翘着，前面六排全部空着。",
+        "@图片2": "1.00 秒　右鞋独自落到最近单格中心，左膝向后弯，左鞋底朝镜头。起线和粉笔头留在脚后。",
+        "@图片3": "2.00 秒　同一只右鞋落在第二个单格，左鞋悬着。脚后第一格完整空出，胳膊展开找平衡。",
+        "@图片4": "3.00 秒　右鞋落在第一排双格之前的第三单格内，左鞋仍离土，下一排两格都空着。她朝前准备分腿。",
+        "@图片5": "4.00 秒　双鞋同时各落进第一对左右格。鞋跟之间露短竖线，双手展开，尾巴抬住，画右黄土上暂时没有手影。",
+        "@图片6": "6.20 秒　保持刚才两脚的位置。右侧格外亮土上伸进竖拇指的手影，她扭头偷看，手肘微微支起，尾鳍在半空刹住。",
+        "@图片7": "10.00 秒　手影已退。右鞋独自落在两对双格之间唯一的居中单格内，左鞋向身后收起。后面两格腾空。",
+        "@图片8": "11.00 秒　两鞋同时落到靠院门的最后双格，一左一右。鞋跟之间有短竖线，尾巴离土，远端扁半椭圆保持空白。",
+        "@图片9": "只作动作示意，不出现在镜头中。只读六次落地顺序与时间。所有脚印、序号、色块、箭头和文字都留在图纸上。"
       },
       "prompt_section": "C　第二趟完整六跳　｜　全片 18–30 秒",
       "prompt_file": "分段提示词/C-第二趟完整六跳-12秒.txt",
@@ -122,34 +219,115 @@
           "start_sec": 0,
           "end_sec": 12,
           "label": "高后方一镜到底。第四跳停住看手影，接第五跳和第六跳",
-          "reference_index": 3
+          "reference_index": 1,
+          "reference_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
         }
       ],
       "landings": [
         {
           "time_sec": 1,
-          "feet": "right"
+          "feet": "right",
+          "image_index": 2,
+          "file": "frames/10.png"
         },
         {
           "time_sec": 2,
-          "feet": "right"
+          "feet": "right",
+          "image_index": 3,
+          "file": "frames/11.png"
         },
         {
           "time_sec": 3,
-          "feet": "right"
+          "feet": "right",
+          "image_index": 4,
+          "file": "frames/12.png"
         },
         {
           "time_sec": 4,
-          "feet": "both"
+          "feet": "both",
+          "image_index": 5,
+          "file": "frames/13.png"
         },
         {
           "time_sec": 10,
-          "feet": "right"
+          "feet": "right",
+          "image_index": 7,
+          "file": "frames/15.png"
         },
         {
           "time_sec": 11,
-          "feet": "both"
+          "feet": "both",
+          "image_index": 8,
+          "file": "frames/16.png"
         }
+      ],
+      "frame_schedule": [
+        {
+          "time_sec": 0,
+          "image_index": 1,
+          "file": "frames/09.png",
+          "label": "右脚预备"
+        },
+        {
+          "time_sec": 1.0,
+          "image_index": 2,
+          "file": "frames/10.png",
+          "label": "第一跳"
+        },
+        {
+          "time_sec": 2.0,
+          "image_index": 3,
+          "file": "frames/11.png",
+          "label": "第二跳"
+        },
+        {
+          "time_sec": 3.0,
+          "image_index": 4,
+          "file": "frames/12.png",
+          "label": "第三跳"
+        },
+        {
+          "time_sec": 4.0,
+          "image_index": 5,
+          "file": "frames/13.png",
+          "label": "第四跳站稳"
+        },
+        {
+          "time_sec": 6.2,
+          "image_index": 6,
+          "file": "frames/14.png",
+          "label": "看见手影"
+        },
+        {
+          "time_sec": 8.9,
+          "image_index": 5,
+          "file": "frames/13.png",
+          "label": "手影退走，脚没动"
+        },
+        {
+          "time_sec": 10.0,
+          "image_index": 7,
+          "file": "frames/15.png",
+          "label": "第五跳"
+        },
+        {
+          "time_sec": 11.0,
+          "image_index": 8,
+          "file": "frames/16.png",
+          "label": "第六跳"
+        }
+      ],
+      "auxiliary_indices": [
+        9
       ]
     },
     {
@@ -162,12 +340,14 @@
       "resolution": "1080P",
       "generate_audio": true,
       "images": [
-        "参考图/01-院子与格子.png",
-        "参考图/02-冰棍篇鲸鲸.png"
+        "frames/16.png",
+        "frames/17.png",
+        "frames/18.png"
       ],
       "image_roles": {
-        "图1": "锁定院子、夕阳、格子布局和人物比例，忽略树下起始姿势。",
-        "图2": "只锁定冰棍篇外形、深蓝发和服装，忽略硬币与坐姿。"
+        "@图片1": "0.00 秒　从上一段最后双格的站姿直接接起，双鞋已经着地，沿用同一块场地和机位，尾巴仍抬着。",
+        "@图片2": "1.65 秒　沿用第六跳落稳的两只鞋。她憋着气从肩膀上方回头看一眼尾巴和线，手放低，没再起跳。",
+        "@图片3": "5.80 秒　朝门的宽景。鲸鲸在最后双格右边的裸土上，两脚和尾巴都在格外，她低头看向身边的粉笔边，准备再挪半步。"
       },
       "prompt_section": "D　出线还要挪半步　｜　全片 30–38 秒",
       "prompt_file": "分段提示词/D-出线还要挪半步-8秒.txt",
@@ -176,15 +356,44 @@
           "start_sec": 0,
           "end_sec": 2.8,
           "label": "检查两只鞋和尾巴",
-          "reference_index": 2
+          "reference_index": 1,
+          "reference_indices": [
+            1,
+            2
+          ]
         },
         {
           "start_sec": 2.8,
           "end_sec": 8,
           "label": "从右侧跃出，格外再挪半步",
-          "reference_index": 1
+          "reference_index": 2,
+          "reference_indices": [
+            2,
+            3
+          ]
         }
-      ]
+      ],
+      "frame_schedule": [
+        {
+          "time_sec": 0,
+          "image_index": 1,
+          "file": "frames/16.png",
+          "label": "落稳后停住"
+        },
+        {
+          "time_sec": 1.65,
+          "image_index": 2,
+          "file": "frames/17.png",
+          "label": "再查一遍"
+        },
+        {
+          "time_sec": 5.8,
+          "image_index": 3,
+          "file": "frames/18.png",
+          "label": "还得挪点"
+        }
+      ],
+      "auxiliary_indices": []
     },
     {
       "id": "part_e",
@@ -196,12 +405,14 @@
       "resolution": "1080P",
       "generate_audio": true,
       "images": [
-        "参考图/01-院子与格子.png",
-        "参考图/02-冰棍篇鲸鲸.png"
+        "frames/19.png",
+        "frames/20.png",
+        "frames/21.png"
       ],
       "image_roles": {
-        "图1": "锁定院子、夕阳、格子布局和人物比例，忽略树下起始姿势。",
-        "图2": "只锁定冰棍篇外形、深蓝发和服装，忽略硬币与坐姿。"
+        "@图片1": "2.60 秒　格外低机位，花床单在右上迎风鼓起。夕阳擦亮发梢，她又一次叉腰挺肚，尾巴尽管拍在黄土上。格子在左画外。",
+        "@图片2": "6.80 秒　同一片暖光里切近，她松开腰，朝画右伸出两只空空的小手，睁着眼等，真人手还没入画。",
+        "@图片3": "8.40 秒　沿用上一幅的机位。主人从右侧伸进一只手，竖稳拇指。她两只小手抱住，脸颊贴上去，眼睛满足地合起来。"
       },
       "prompt_section": "E　现在可以夸了　｜　全片 38–48 秒",
       "prompt_file": "分段提示词/E-现在可以夸了-10秒.txt",
@@ -210,18 +421,248 @@
           "start_sec": 0,
           "end_sec": 4.9,
           "label": "黄土上叉腰，尽情拍尾巴",
-          "reference_index": 2
+          "reference_index": 1,
+          "reference_indices": [
+            1
+          ]
         },
         {
           "start_sec": 4.9,
           "end_sec": 10,
           "label": "两只手抱住真拇指",
-          "reference_index": 2
+          "reference_index": 2,
+          "reference_indices": [
+            2,
+            3
+          ]
         }
-      ]
+      ],
+      "frame_schedule": [
+        {
+          "time_sec": 2.6,
+          "image_index": 1,
+          "file": "frames/19.png",
+          "label": "现在夸吧"
+        },
+        {
+          "time_sec": 6.8,
+          "image_index": 2,
+          "file": "frames/20.png",
+          "label": "等那只手"
+        },
+        {
+          "time_sec": 8.4,
+          "image_index": 3,
+          "file": "frames/21.png",
+          "label": "抱住拇指"
+        }
+      ],
+      "auxiliary_indices": []
     }
   ],
   "image_prompts": [
     "关键帧与生图提示词.md"
+  ],
+  "frame_count": 21,
+  "schedule_time_base": "segment_seconds",
+  "alternatives": [
+    {
+      "replaces": "part_c",
+      "segments": [
+        {
+          "mode": "reference",
+          "aspect_ratio": "16:9",
+          "resolution": "1080P",
+          "generate_audio": true,
+          "id": "part_c1",
+          "label": "跳到第一排双格",
+          "start_sec": 18,
+          "duration_sec": 5,
+          "prompt_section": "C1　跳到第一排双格　｜　全片 18–23 秒",
+          "prompt_file": "拆拍备用/C1-跳到第一排双格-5秒.txt",
+          "shots": [
+            {
+              "start_sec": 0,
+              "end_sec": 5,
+              "label": "跳到第一排双格",
+              "reference_index": 1,
+              "reference_indices": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "images": [
+            "frames/09.png",
+            "frames/10.png",
+            "frames/11.png",
+            "frames/12.png",
+            "frames/13.png",
+            "C-六跳落脚顺序.png"
+          ],
+          "frame_schedule": [
+            {
+              "time_sec": 0,
+              "image_index": 1,
+              "file": "frames/09.png",
+              "label": "右脚预备"
+            },
+            {
+              "time_sec": 1.0,
+              "image_index": 2,
+              "file": "frames/10.png",
+              "label": "第一跳"
+            },
+            {
+              "time_sec": 2.0,
+              "image_index": 3,
+              "file": "frames/11.png",
+              "label": "第二跳"
+            },
+            {
+              "time_sec": 3.0,
+              "image_index": 4,
+              "file": "frames/12.png",
+              "label": "第三跳"
+            },
+            {
+              "time_sec": 4.0,
+              "image_index": 5,
+              "file": "frames/13.png",
+              "label": "第四跳站稳"
+            }
+          ],
+          "auxiliary_indices": [
+            6
+          ],
+          "image_roles": {
+            "@图片1": "0.00 秒　固定机位从背后看向院门。起线前的黄土上右鞋撑住、左鞋抬起，尾巴翘着，前面六排全部空着。",
+            "@图片2": "1.00 秒　右鞋独自落到最近单格中心，左膝向后弯，左鞋底朝镜头。起线和粉笔头留在脚后。",
+            "@图片3": "2.00 秒　同一只右鞋落在第二个单格，左鞋悬着。脚后第一格完整空出，胳膊展开找平衡。",
+            "@图片4": "3.00 秒　右鞋落在第一排双格之前的第三单格内，左鞋仍离土，下一排两格都空着。她朝前准备分腿。",
+            "@图片5": "4.00 秒　双鞋同时各落进第一对左右格。鞋跟之间露短竖线，双手展开，尾巴抬住，画右黄土上暂时没有手影。",
+            "@图片6": "只作动作示意，不出现在镜头中。仅读前四跳。所有脚印、序号、色块、箭头和文字都留在图纸上。"
+          },
+          "landings": [
+            {
+              "time_sec": 1,
+              "feet": "right",
+              "image_index": 2,
+              "file": "frames/10.png"
+            },
+            {
+              "time_sec": 2,
+              "feet": "right",
+              "image_index": 3,
+              "file": "frames/11.png"
+            },
+            {
+              "time_sec": 3,
+              "feet": "right",
+              "image_index": 4,
+              "file": "frames/12.png"
+            },
+            {
+              "time_sec": 4,
+              "feet": "both",
+              "image_index": 5,
+              "file": "frames/13.png"
+            }
+          ]
+        },
+        {
+          "mode": "reference",
+          "aspect_ratio": "16:9",
+          "resolution": "1080P",
+          "generate_audio": true,
+          "id": "part_c2",
+          "label": "手影和最后两跳",
+          "start_sec": 23,
+          "duration_sec": 7,
+          "prompt_section": "C2　手影和最后两跳　｜　全片 23–30 秒",
+          "prompt_file": "拆拍备用/C2-手影和最后两跳-7秒.txt",
+          "shots": [
+            {
+              "start_sec": 0,
+              "end_sec": 7,
+              "label": "手影和最后两跳",
+              "reference_index": 1,
+              "reference_indices": [
+                1,
+                2,
+                3,
+                4
+              ]
+            }
+          ],
+          "images": [
+            "frames/13.png",
+            "frames/14.png",
+            "frames/15.png",
+            "frames/16.png",
+            "C-六跳落脚顺序.png"
+          ],
+          "frame_schedule": [
+            {
+              "time_sec": 0,
+              "image_index": 1,
+              "file": "frames/13.png",
+              "label": "第四跳站稳"
+            },
+            {
+              "time_sec": 1.2,
+              "image_index": 2,
+              "file": "frames/14.png",
+              "label": "看见手影"
+            },
+            {
+              "time_sec": 3.9,
+              "image_index": 1,
+              "file": "frames/13.png",
+              "label": "手影退走，脚没动"
+            },
+            {
+              "time_sec": 5.0,
+              "image_index": 3,
+              "file": "frames/15.png",
+              "label": "第五跳"
+            },
+            {
+              "time_sec": 6.0,
+              "image_index": 4,
+              "file": "frames/16.png",
+              "label": "第六跳"
+            }
+          ],
+          "auxiliary_indices": [
+            5
+          ],
+          "image_roles": {
+            "@图片1": "0.00 秒　第一双格上双脚已经站好，沿用上一段末帧，尾巴悬空，手影尚未进场。",
+            "@图片2": "1.20 秒　保持刚才两脚的位置。右侧格外亮土上伸进竖拇指的手影，她扭头偷看，手肘微微支起，尾鳍在半空刹住。",
+            "@图片3": "5.00 秒　手影已退。右鞋独自落在两对双格之间唯一的居中单格内，左鞋向身后收起。后面两格腾空。",
+            "@图片4": "6.00 秒　两鞋同时落到靠院门的最后双格，一左一右。鞋跟之间有短竖线，尾巴离土，远端扁半椭圆保持空白。",
+            "@图片5": "只作动作示意，不出现在镜头中。只读后两跳，图上的10、11秒对应本段5、6秒。所有脚印、序号、色块、箭头和文字都留在图纸上。"
+          },
+          "landings": [
+            {
+              "time_sec": 5,
+              "feet": "right",
+              "image_index": 3,
+              "file": "frames/15.png"
+            },
+            {
+              "time_sec": 6,
+              "feet": "both",
+              "image_index": 4,
+              "file": "frames/16.png"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }
